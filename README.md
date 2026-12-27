@@ -4,7 +4,20 @@ Does reinforcement learning on query execution beat execution-filtered fine-tuni
 
 Both methods learn from the same signal, which is whether a sampled query returns the right rows. Filtered fine-tuning trains only on the correct queries. RL also learns from the wrong ones. This repo compares them on Spider from the same starting checkpoint.
 
-**Status.** The first full SFT run is in progress. There are no results yet.
+**Status.** The base model and one seed of SFT are scored. The filtered and RL runs come next, so there is no comparison between the two methods yet.
+
+## First results
+
+Spider dev, 1,034 questions, one training seed.
+
+| Arm | Execution accuracy | Robust accuracy | Average tokens per answer |
+| - | - | - | - |
+| base | 73.5% | 69.6% | 276 |
+| sft | 81.8% | 80.8% | 35 |
+
+SFT gains 8.3 points of execution accuracy (95% interval 5.7 to 10.8) and 11.1 points of robust accuracy (8.4 to 13.8). The intervals cover the choice of questions and not the spread between training seeds.
+
+On the 334 validation questions SFT did not raise execution accuracy (71.6% for base and 70.7% for SFT). Those questions come from only 4 databases.
 
 ## Arms
 
